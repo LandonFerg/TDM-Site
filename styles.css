@@ -31,6 +31,8 @@ svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .icon { display: block; width: 100%; height: 100%; color: inherit; }
 .flow { display: block; padding: 8px 0 48px; }
 .mhead {
+  position: relative;
+  z-index: 4;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -76,7 +78,10 @@ svg { display: block; width: 100%; height: 100%; overflow: visible; }
   min-width: 0;
   max-width: 100%;
 }
-.band:first-of-type { padding-top: 12px; }
+.band:first-of-type {
+  padding-top: 0;
+  margin-top: -20px;
+}
 .who {
   position: relative;
   z-index: 2;
