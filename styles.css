@@ -71,76 +71,86 @@ svg { display: block; width: 100%; height: 100%; overflow: visible; }
 .band {
   display: flex;
   flex-direction: column;
-  align-items: stretch;
-  gap: 6px;
-  padding: 8px 16px 36px;
+  align-items: center;
+  padding: 28px 0 0;
   min-width: 0;
   max-width: 100%;
 }
-.band > .slot { margin-inline: auto; }
-.band > .slot:nth-child(2) { margin-top: -28px; }
-.band:first-of-type { padding-top: 0; }
-.band:first-of-type > .slot:first-child { margin-top: -8px; }
-.band:has(img[alt="patrick"]) { margin-top: -8px; padding-top: 0; }
-.band:has(img[alt="patrick"]) > .slot:first-child { margin-top: -28px; }
-.robot:has(img[alt="deadline"]) > .slot:first-child { margin-top: -16px; }
-.robot:has(img[alt="absalom"]) { margin-bottom: 40px; }
-.robot:has(img[alt="absalom"]) > .slot:first-child { margin-top: -16px; }
-.robot:has(img[alt="absalom"]) > .slot:nth-child(2) { margin-top: -24px; }
-.robot:has(img[alt="deadline"]) > .slot:nth-child(2) { margin-top: -50px; }
-.band:has(img[alt="john"]) > .slot:first-child,
-.band:has(img[alt="landon"]) > .slot:first-child { margin-top: -10px; }
-.band:has(img[alt="drew"]) > .slot:first-child { margin-top: -16px; }
-.band:has(img[alt="luke"]) { margin-top: -42px; }
-.band:has(img[alt="luke"]) > .slot:first-child { margin-top: -32px; }
-.robots {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  justify-content: center;
-  justify-items: center;
-  align-items: start;
-  gap: 22px 12px;
-  width: calc(100vw - 32px);
-  max-width: calc(100vw - 32px);
-  margin-top: 12px;
+.band:first-of-type { padding-top: 12px; }
+.who {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
 }
-.robots:has(.robot:only-child) {
-  grid-template-columns: minmax(0, 260px);
+.who > .slot:first-child {
+  width: min(266px, 72vw);
+  max-width: min(266px, 72vw);
+  z-index: 1;
+}
+.who > .slot:nth-child(2) {
+  margin-top: -36px;
+  z-index: 2;
+  max-width: calc(100vw - 24px);
+}
+.who > .textslot {
+  margin-top: 10px;
+  z-index: 3;
+}
+.robots {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  width: 100%;
+  max-width: 100%;
+  margin-top: 28px;
 }
 .robot {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  width: calc(50vw - 28px);
-  max-width: calc(50vw - 28px);
+  width: min(377px, calc(100vw - 16px));
+  max-width: min(377px, calc(100vw - 16px));
   min-width: 0;
-}
-.robots:has(.robot:only-child) .robot {
-  width: min(260px, 72vw);
-  max-width: min(260px, 72vw);
-}
-.robots:not(:has(.robot:only-child)) .robot:nth-child(odd) {
-  margin-top: 36px;
-  transform: translateY(28px);
-}
-.flow > .band:nth-of-type(even) .robots:not(:has(.robot:only-child)) .robot:nth-child(odd) {
-  margin-top: 0;
-  transform: none;
-}
-.flow > .band:nth-of-type(even) .robots:not(:has(.robot:only-child)) .robot:nth-child(even) {
-  margin-top: 36px;
-  transform: translateY(28px);
 }
 .robot > .slot {
   width: min(calc(var(--w) * 1px), 100%);
-  max-width: 100%;
+  max-width: calc(100vw - 24px);
   min-width: 0;
   flex: 0 1 auto;
 }
 .robot > .slot:has(img) {
   width: 100%;
   max-width: 100%;
+}
+.robot > .slot:not(.textslot):not(:has(img)) {
+  width: calc(var(--w) * 1.28px);
+  max-width: calc(100vw - 24px);
+}
+.robot > .slot:not(.textslot):not(:has(img)) .txt {
+  font-size: calc(var(--fs) * 1.28px);
+}
+.robot > .slot:nth-child(2) {
+  margin-top: 10px;
+  z-index: 2;
+}
+.robot:has(img[alt="deadline"]) > .slot:has(img) {
+  margin-top: -15%;
+}
+.robot:has(img[alt="deadline"]) > .slot:nth-child(2) {
+  margin-top: calc(-21% + 30px);
+}
+.robot > .textslot { margin-top: 8px; }
+img.rule {
+  width: min(351px, 90vw);
+  height: auto;
+  object-fit: contain;
+  margin: 28px auto 0;
 }
 .talk {
   border: 0;
